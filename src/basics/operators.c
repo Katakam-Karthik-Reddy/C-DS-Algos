@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 
-int main(){
+int main(void){
 
     // Unary operators
     printf("***** Unary operators *****\n");
