@@ -1,11 +1,7 @@
 # C-DS-Algos
 
 ## build instructions
-- create a "build" directory
-- cd to build directory
-- give "cmake .." command to create make files
-- give make to build the project
-- run the binary
+- Just run the "make help" to see what targets are available to build and run 
 
 * Things Covered in this project
 
