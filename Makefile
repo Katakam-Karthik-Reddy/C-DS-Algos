@@ -12,7 +12,7 @@ ifeq ($(OS),Windows_NT)
 	HELP_CMD = powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make_find_targets.ps1
 else
 	MKDIR_P = mkdir -p $(BUILD_DIR)
-	RM = rm -rf
+	RM = rm -rf 
 	RUN_CMD = $(BUILD_DIR)/$(1)$(EXT)
 	EXT =
 	RUN_PREFIX = ./
@@ -39,7 +39,7 @@ clean: ## clean the build folder
 all: helloworld
 
 $(BUILD_DIR):
-	$(MKDIR_P) $(BUILD_DIR)
+	$(MKDIR_P)
 
 # target
 
