@@ -146,3 +146,9 @@ searching-twosum: src/Searching/questions/TwoSum.c | $(BUILD_DIR) ## build searc
 sorting: src/sorting/main.c | $(BUILD_DIR) ## build sorting program
 		$(CC) $(CFLAGS) $< src/Sorting/comparisionSorting.c -o $(BUILD_DIR)/$@$(EXT)
 		$(call RUN_PROGRAM,$@)
+
+
+#### random questions ####
+random-numbertostring: src/random/numbertostring.c | $(BUILD_DIR) ## build random numbertosting program
+		$(CC) $(CFLAGS) $< -o $(BUILD_DIR)/$@$(EXT)
+		$(call RUN_PROGRAM,$@)
