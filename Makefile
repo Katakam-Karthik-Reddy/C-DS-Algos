@@ -1,5 +1,5 @@
 CC := clang
-CFLAGS := -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wdouble-promotion -Wformat=2 -Wundef -Wnull-dereference -Wtype-limits -fcolor-diagnostics -fdiagnostics-show-option
+CFLAGS := -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wdouble-promotion -Wformat=2 -Wundef -Wnull-dereference -Wtype-limits -fcolor-diagnostics -fdiagnostics-show-option -Wwrite-strings
 SANFLAGS := -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer
 DBGFLAGS := -g -O0
 BUILD_DIR := builds
@@ -13,12 +13,14 @@ ifeq ($(OS),Windows_NT)
 	RUN_CMD = $(BUILD_DIR)\$(1)$(EXT)
 	EXT = .exe
 	HELP_CMD = powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make_find_targets.ps1
+	SETUP_COMPLETIONS_CMD = powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make_completion.ps1 -Install
 else
 	MKDIR_P = mkdir -p $(BUILD_DIR)
 	RM = rm -rf 
 	RUN_CMD = ./$(BUILD_DIR)/$(1)$(EXT)
 	EXT =
 	HELP_CMD = grep -E '^[a-zA-Z0-9_-]+:.*\#\# ' $(MAKEFILE_LIST) | sort | awk -F ':.*\#\# ' '{printf "%-15s %s\n", $$1, $$2}'
+	SETUP_COMPLETIONS_CMD = bash scripts/make_completion.sh --install
 endif
 
 TARGETS := \
@@ -28,12 +30,15 @@ TARGETS := \
 		queue \
 		stack \
 
-.PHONY: help
+.PHONY: help clean setup-completions
 
 # helper
 help: ## Show help
 	@echo Available build targets
 	@$(HELP_CMD)
+
+setup-completions: ## Install shell tab completion for make targets
+	@$(SETUP_COMPLETIONS_CMD)
 
 clean: ## clean the build folder
 	@$(RM) $(BUILD_DIR)
@@ -181,4 +186,151 @@ bug-Problem_10_The_const_Pointer_Duality_Confusion: src/bug_finding_practice/Pro
 		$(call BUILD_AND_RUN,$<,$@)
 
 bug-Problem_11_2D_Matrix_Deallocation_Leak: src/bug_finding_practice/Problem_11_2D_Matrix_Deallocation_Leak.c | $(BUILD_DIR) ## build bug Problem_11_2D_Matrix_Deallocation_Leak program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_12_Modifying_String_Literals_in_Read_Only_Memory: src/bug_finding_practice/Problem_12_Modifying_String_Literals_in_Read_Only_Memory.c | $(BUILD_DIR) ## build bug Problem_12_Modifying_String_Literals_in_Read_Only_Memory program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_13_The_Disappearing_Null_Terminator: src/bug_finding_practice/Problem_13_The_Disappearing_Null_Terminator.c | $(BUILD_DIR) ## build bug Problem_13_The_Disappearing_Null_Terminator program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_14_The_strlen_Off_By_One_Allocation_Defect: src/bug_finding_practice/Problem_14_The_strlen_Off_By_One_Allocation_Defect.c | $(BUILD_DIR) ## build bug Problem_14_The_strlen_Off_By_One_Allocation_Defect program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_15_Buffer_Overflow_via_Unbounded_strcat: src/bug_finding_practice/Problem_15_Buffer_Overflow_via_Unbounded_strcat.c | $(BUILD_DIR) ## build bug Problem_15_Buffer_Overflow_via_Unbounded_strcat program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_16_Format_String_Injection_Vulnerability: src/bug_finding_practice/Problem_16_Format_String_Injection_Vulnerability.c | $(BUILD_DIR) ## build bug Problem_16_Format_String_Injection_Vulnerability program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_17_Dangerous_Input_Streaming_with_scanf: src/bug_finding_practice/Problem_17_Dangerous_Input_Streaming_with_scanf.c | $(BUILD_DIR) ## build bug Problem_17_Dangerous_Input_Streaming_with_scanf program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_18_strtok_In_Place_Mutation_and_Reentrancy_Trap: src/bug_finding_practice/Problem_18_strtok_In_Place_Mutation_and_Reentrancy_Trap.c | $(BUILD_DIR) ## build bug Problem_18_strtok_In_Place_Mutation_and_Reentrancy_Trap program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_19_The_Early_Return_Memory_Leak: src/bug_finding_practice/Problem_19_The_Early_Return_Memory_Leak.c | $(BUILD_DIR) ## build bug Problem_19_The_Early_Return_Memory_Leak program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_20_Double_Free_via_Aliased_Pointers: src/bug_finding_practice/Problem_20_Double_Free_via_Aliased_Pointers.c | $(BUILD_DIR) ## build bug Problem_20_Double_Free_via_Aliased_Pointers program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_21_The_realloc_Pointer_Clobbering_Leak: src/bug_finding_practice/Problem_21_The_realloc_Pointer_Clobbering_Leak.c | $(BUILD_DIR) ## build bug Problem_21_The_realloc_Pointer_Clobbering_Leak program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_22_Freeing_an_Offset_Internal_Pointer: src/bug_finding_practice/Problem_22_Freeing_an_Offset_Internal_Pointer.c | $(BUILD_DIR) ## build bug Problem_22_Freeing_an_Offset_Internal_Pointer program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_23_Reading_Uninitialized_Heap_Garbage: src/bug_finding_practice/Problem_23_Reading_Uninitialized_Heap_Garbage.c | $(BUILD_DIR) ## build bug Problem_23_Reading_Uninitialized_Heap_Garbage program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_24_Sizing_Flexible_Array_Members: src/bug_finding_practice/Problem_24_Sizing_Flexible_Array_Members.c | $(BUILD_DIR) ## build bug Problem_24_Sizing_Flexible_Array_Members program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_25_Use_After_Free_in_Linked_List_Traversal: src/bug_finding_practice/Problem_25_Use_After_Free_in_Linked_List_Traversal.c | $(BUILD_DIR) ## build bug Problem_25_Use_After_Free_in_Linked_List_Traversal program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_26_Struct_Padding_and_Memory_Serialization_Hazard: src/bug_finding_practice/Problem_26_Struct_Padding_and_Memory_Serialization_Hazard.c | $(BUILD_DIR) ## build bug Problem_26_Struct_Padding_and_Memory_Serialization_Hazard program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_27_The_1_Bit_Signed_Bitfield_Underflow: src/bug_finding_practice/Problem_27_The_1_Bit_Signed_Bitfield_Underflow.c | $(BUILD_DIR) ## build bug Problem_27_The_1_Bit_Signed_Bitfield_Underflow program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_28_Union_Type_Punning_and_Strict_Aliasing: src/bug_finding_practice/Problem_28_Union_Type_Punning_and_Strict_Aliasing.c | $(BUILD_DIR) ## build bug Problem_28_Union_Type_Punning_and_Strict_Aliasing program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_29_Undefined_Signed_Left_Shift_Overflow: src/bug_finding_practice/Problem_29_Undefined_Signed_Left_Shift_Overflow.c | $(BUILD_DIR) ## build bug Problem_29_Undefined_Signed_Left_Shift_Overflow program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_30_Bitmask_Clearing_Operator_Precedence: src/bug_finding_practice/Problem_30_Bitmask_Clearing_Operator_Precedence.c | $(BUILD_DIR) ## build bug Problem_30_Bitmask_Clearing_Operator_Precedence program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_31_Unparenthesized_Macro_Multiplier: src/bug_finding_practice/Problem_31_Unparenthesized_Macro_Multiplier.c | $(BUILD_DIR) ## build bug Problem_31_Unparenthesized_Macro_Multiplier program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_32_Double_Evaluation_Side_Effects_in_Macro_Expressions: src/bug_finding_practice/Problem_32_Double_Evaluation_Side_Effects_in_Macro_Expressions.c | $(BUILD_DIR) ## build bug Problem_32_Double_Evaluation_Side_Effects_in_Macro_Expressions program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_33_Multi_Statement_Macro_in_Conditional_Branches: src/bug_finding_practice/Problem_33_Multi_Statement_Macro_in_Conditional_Branches.c | $(BUILD_DIR) ## build bug Problem_33_Multi_Statement_Macro_in_Conditional_Branches program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_34_Circular_Header_Dependencies_and_Missing_Inclusion_Guards: src/bug_finding_practice/Problem_34_Circular_Header_Dependencies_and_Missing_Inclusion_Guards/main.c | $(BUILD_DIR) ## build bug Problem_34_Circular_Header_Dependencies_and_Missing_Inclusion_Guards program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_35_fgetc_Return_Type_Truncation_char_vs_int: src/bug_finding_practice/Problem_35_fgetc_Return_Type_Truncation_char_vs_int.c | $(BUILD_DIR) ## build bug Problem_35_fgetc_Return_Type_Truncation_char_vs_int program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_36_Unchecked_Stream_Opening_and_Resource_Leak: src/bug_finding_practice/Problem_36_Unchecked_Stream_Opening_and_Resource_Leak.c | $(BUILD_DIR) ## build bug Problem_36_Unchecked_Stream_Opening_and_Resource_Leak program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_37_Binary_vs_Text_Mode_Carriage_Return_Mismatch: src/bug_finding_practice/Problem_37_Binary_vs_Text_Mode_Carriage_Return_Mismatch.c | $(BUILD_DIR) ## build bug Problem_37_Binary_vs_Text_Mode_Carriage_Return_Mismatch program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_38_Function_Pointer_Syntax_and_Mismatched_Signatures: src/bug_finding_practice/Problem_38_Function_Pointer_Syntax_and_Mismatched_Signatures.c | $(BUILD_DIR) ## build bug Problem_38_Function_Pointer_Syntax_and_Mismatched_Signatures program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_39_Compiler_Optimization_vs_volatile_Hardware_Polling: src/bug_finding_practice/Problem_39_Compiler_Optimization_vs_volatile_Hardware_Polling.c | $(BUILD_DIR) ## build bug Problem_39_Compiler_Optimization_vs_volatile_Hardware_Polling program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_40_Hidden_State_Persistence_with_static_Local_Variables: src/bug_finding_practice/Problem_40_Hidden_State_Persistence_with_static_Local_Variables.c | $(BUILD_DIR) ## build bug Problem_40_Hidden_State_Persistence_with_static_Local_Variables program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_41_Phantom_Memory_Mapped_Register_Pointer: src/bug_finding_practice/Problem_41_Phantom_Memory_Mapped_Register_Pointer.c | $(BUILD_DIR) ## build bug Problem_41_Phantom_Memory_Mapped_Register_Pointer program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_42_Integer_Truncation_in_Sensor_ADC_Voltage_Scaling: src/bug_finding_practice/Problem_42_Integer_Truncation_in_Sensor_ADC_Voltage_Scaling.c | $(BUILD_DIR) ## build bug Problem_42_Integer_Truncation_in_Sensor_ADC_Voltage_Scaling program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_43_Read_Modify_Write_Race_in_Peripheral_Bitmask_Register: src/bug_finding_practice/Problem_43_Read_Modify_Write_Race_in_Peripheral_Bitmask_Register.c | $(BUILD_DIR) ## build bug Problem_43_Read_Modify_Write_Race_in_Peripheral_Bitmask_Register program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_44_Hardware_Delay_Loop_Annihilated_by_Compiler_Optimization: src/bug_finding_practice/Problem_44_Hardware_Delay_Loop_Annihilated_by_Compiler_Optimization.c | $(BUILD_DIR) ## build bug Problem_44_Hardware_Delay_Loop_Annihilated_by_Compiler_Optimization program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_45_The_const_volatile_Read_Only_Hardware_Register_Trap: src/bug_finding_practice/Problem_45_The_const_volatile_Read_Only_Hardware_Register_Trap.c | $(BUILD_DIR) ## build bug Problem_45_The_const_volatile_Read_Only_Hardware_Register_Trap program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_46_Linker_Script_Symbol_Address_Dereferencing_Trap: src/bug_finding_practice/Problem_46_Linker_Script_Symbol_Address_Dereferencing_Trap.c | $(BUILD_DIR) ## build bug Problem_46_Linker_Script_Symbol_Address_Dereferencing_Trap program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_47_Unaligned_DMA_Buffer_Causing_Bus_Fault: src/bug_finding_practice/Problem_47_Unaligned_DMA_Buffer_Causing_Bus_Fault.c | $(BUILD_DIR) ## build bug Problem_47_Unaligned_DMA_Buffer_Causing_Bus_Fault program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_48_Big_Endian_vs_Little_Endian_Protocol_Parser: src/bug_finding_practice/Problem_48_Big_Endian_vs_Little_Endian_Protocol_Parser.c | $(BUILD_DIR) ## build bug Problem_48_Big_Endian_vs_Little_Endian_Protocol_Parser program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_49_Watchdog_Reset_in_Lengthy_Flash_Sector_Erase: src/bug_finding_practice/Problem_49_Watchdog_Reset_in_Lengthy_Flash_Sector_Erase.c | $(BUILD_DIR) ## build bug Problem_49_Watchdog_Reset_in_Lengthy_Flash_Sector_Erase program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_50_Memory_Barrier_Omission_in_Peripheral_Clock_Setup: src/bug_finding_practice/Problem_50_Memory_Barrier_Omission_in_Peripheral_Clock_Setup.c | $(BUILD_DIR) ## build bug Problem_50_Memory_Barrier_Omission_in_Peripheral_Clock_Setup program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_51_Non_Reentrant_Function_in_Interrupt_Service_Routine_ISR: src/bug_finding_practice/Problem_51_Non_Reentrant_Function_in_Interrupt_Service_Routine_ISR.c | $(BUILD_DIR) ## build bug Problem_51_Non_Reentrant_Function_in_Interrupt_Service_Routine_ISR program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_52_Single_Producer_Single_Consumer_SPSC_Ring_Buffer_Overrun: src/bug_finding_practice/Problem_52_Single_Producer_Single_Consumer_SPSC_Ring_Buffer_Overrun.c | $(BUILD_DIR) ## build bug Problem_52_Single_Producer_Single_Consumer_SPSC_Ring_Buffer_Overrun program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_53_Critical_Section_Interruption_during_Shared_64_bit_Counter_Read: src/bug_finding_practice/Problem_53_Critical_Section_Interruption_during_Shared_64_bit_Counter_Read.c | $(BUILD_DIR) ## build bug Problem_53_Critical_Section_Interruption_during_Shared_64_bit_Counter_Read program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_54_Defective_Bit_Reversal_Algorithm_for_CRC_Calculation: src/bug_finding_practice/Problem_54_Defective_Bit_Reversal_Algorithm_for_CRC_Calculation.c | $(BUILD_DIR) ## build bug Problem_54_Defective_Bit_Reversal_Algorithm_for_CRC_Calculation program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_55_Fixed_Point_Q15_Multiplication_Overflow: src/bug_finding_practice/Problem_55_Fixed_Point_Q15_Multiplication_Overflow.c | $(BUILD_DIR) ## build bug Problem_55_Fixed_Point_Q15_Multiplication_Overflow program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_56_Software_Button_Debounce_State_Machine_Overflow: src/bug_finding_practice/Problem_56_Software_Button_Debounce_State_Machine_Overflow.c | $(BUILD_DIR) ## build bug Problem_56_Software_Button_Debounce_State_Machine_Overflow program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_57_Mutex_Inversion_Priority_Inversion_in_RTOS_Task_Scheduling: src/bug_finding_practice/Problem_57_Mutex_Inversion_Priority_Inversion_in_RTOS_Task_Scheduling.c | $(BUILD_DIR) ## build bug Problem_57_Mutex_Inversion_Priority_Inversion_in_RTOS_Task_Scheduling program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_58_Static_Memory_Pool_Fragmentation_and_Alignment: src/bug_finding_practice/Problem_58_Static_Memory_Pool_Fragmentation_and_Alignment.c | $(BUILD_DIR) ## build bug Problem_58_Static_Memory_Pool_Fragmentation_and_Alignment program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_59_Cache_Invalidation_Omission_in_DMA_Reception: src/bug_finding_practice/Problem_59_Cache_Invalidation_Omission_in_DMA_Reception.c | $(BUILD_DIR) ## build bug Problem_59_Cache_Invalidation_Omission_in_DMA_Reception program
+		$(call BUILD_AND_RUN,$<,$@)
+
+bug-Problem_60_Stack_Watermarking_and_Stack_Overflow_Detection_Trap: src/bug_finding_practice/Problem_60_Stack_Watermarking_and_Stack_Overflow_Detection_Trap.c | $(BUILD_DIR) ## build bug Problem_60_Stack_Watermarking_and_Stack_Overflow_Detection_Trap program
 		$(call BUILD_AND_RUN,$<,$@)

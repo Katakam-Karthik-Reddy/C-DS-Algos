@@ -1,3 +1,24 @@
+// defective code to solve
+// #include <stdio.h>
+// #include <stdlib.h>
+
+// void write_payload(void *base_buffer, size_t offset_bytes, int payload) {
+//     // ISO C forbids pointer arithmetic on void*
+//     void *target = base_buffer + offset_bytes;
+//     *(int*)target = payload;
+// }
+
+// int main(void) {
+//     char *buffer = malloc(64);
+//     if (!buffer) return 1;
+
+//     write_payload(buffer, 3, 0x12345678); // Potentially unaligned write
+
+//     free(buffer);
+//     return 0;
+// }
+
+
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>

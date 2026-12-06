@@ -1,3 +1,23 @@
+// defective code to solve
+// #include <stdio.h>
+
+// void print_array_sum(int arr[]) {
+//     // Defective: arr has decayed to int*
+//     size_t count = sizeof(arr) / sizeof(arr[0]);
+//     int sum = 0;
+//     for (size_t i = 0; i < count; i++) {
+//         sum += arr[i];
+//     }
+//     printf("Count: %zu, Sum: %d\n", count, sum);
+// }
+
+// int main(void) {
+//     int numbers[] = {10, 20, 30, 40, 50, 60};
+//     print_array_sum(numbers);
+//     return 0;
+// }
+
+
 #include <stddef.h>
 #include <stdio.h>
 

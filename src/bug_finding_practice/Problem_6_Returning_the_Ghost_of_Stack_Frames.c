@@ -1,3 +1,19 @@
+// defective code to solve
+// #include <stdio.h>
+
+// char* create_greeting(const char* name) {
+//     char buffer[128];
+//     snprintf(buffer, sizeof(buffer), "Hello, %s! Welcome.", name);
+//     return buffer; // Returning address of local stack variable
+// }
+
+// int main(void) {
+//     char *msg = create_greeting("Alice");
+//     printf("%s\n", msg);
+//     return 0;
+// }
+
+
 #include <stdio.h>
 #include <stdlib.h>
 
